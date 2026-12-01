@@ -360,23 +360,28 @@ hl.window_rule({
 -- NOCTALIA WORKSPACES  ---
 ---------------------------
 
--- "1": "1  ",
--- "2": "2  ",
--- "3": "3 﫯 ",
--- "4": "4  ",
--- "5": "5  ",
--- "6": "6 ",
--- "7": "7 ♫",
--- "8": "8 ☠",
--- "9": "9  ",
--- "10":"10  ",
-hl.workspace_rule({ workspace = "1", persistent = false, default_name = "1 " })
-hl.workspace_rule({ workspace = "2", persistent = false, default_name = "2 " })
-hl.workspace_rule({ workspace = "3", persistent = false, default_name = "3 ✉" })
-hl.workspace_rule({ workspace = "4", persistent = false, default_name = "4 " })
-hl.workspace_rule({ workspace = "5", persistent = false, default_name = "5 " })
-hl.workspace_rule({ workspace = "6", persistent = false, default_name = "6 ▷" })
-hl.workspace_rule({ workspace = "7", persistent = false, default_name = "7 ♫" })
-hl.workspace_rule({ workspace = "8", persistent = false, default_name = "8 ☠" })
-hl.workspace_rule({ workspace = "9", persistent = false, default_name = "9  " })
-hl.workspace_rule({ workspace = "10", persistent = false, default_name = "10 " })
+local workspace_names = {
+  [1]  = "1 \u{e795}",  -- 
+  [2]  = "2 \u{f269}",  -- 
+  [3]  = "3 \u{f01ee}", -- 󰇮
+  [4]  = "4 \u{f0168}", -- 󰅨
+  [5]  = "5 \u{f0eb5}", -- 󰺵
+  [6]  = "6 \u{f144}",  -- 
+  [7]  = "7 \u{f0384}", -- 󰎄
+  [8]  = "8 \u{f068c}", -- 󰚌
+  [9]  = "9 \u{f030}",  -- 
+  [10] = "10 \u{f21b}", -- 
+}
+
+for id, name in pairs(workspace_names) do
+  hl.workspace_rule({
+    workspace = tostring(id),
+    persistent = false,
+    default_name = name,
+  })
+
+  hl.dispatch(hl.dsp.workspace.rename({
+    workspace = tostring(id),
+    name = name,
+  }))
+end
