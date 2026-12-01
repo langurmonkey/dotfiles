@@ -89,9 +89,10 @@ vertical_format = "{:%H\n%M}"
 tooltip_format = "{:%A, %B %d, %Y}"
 
 [widget.workspaces]
-font_family = "Monaspace Argon NF"
+# font_family = "Monaspace Argon NF"
+font_family = "SpaceMono Nerd Font Propo"
 font_weight = "normal"
-font_scale = 1.6
+font_scale = 1.3
 style = "regular"                 # regular | minimal | focus_hint
 show_labels = true                # false = unlabeled pills (Focus Hint: app icon only)
 show_icons = false                # focus_hint only; false = active pill without the focused app icon
