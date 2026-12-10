@@ -122,6 +122,10 @@ bottom = 0
 # Hyprland: scrolling.column_width = 0.5
 [layout.scrolling]
 default_extent_fraction = 0.5
+center_underfull_strip = true
+center_focused = "never"
+center_on_overview_select = false
+scroll_step = 60
 
 # Hyprland: dwindle.preserve_split = true (force_split has no equivalent)
 [layout.dwindle]
@@ -178,11 +182,8 @@ curve = "spring:0.9,160"      # Hyprland spring_ws: stiffness 160, dampening 14
 "Mod+Ctrl+W" = { action = "spawn env QT_SCALE_FACTOR=1 qutebrowser --qt-flag enable-gpu-rasterization", repeat = false }
 "Mod+Shift+T" = { action = "spawn thunderbird", repeat = false }
 "Mod+Shift+Z" = { action = "spawn noctalia msg session lock", repeat = false }
-"Mod+Space" = { action = "spawn rofi -show drun", repeat = false }
-"Mod+X" = { action = "spawn rofi -show window", repeat = false }
 "Mod+Equal" = { action = "spawn noctalia msg panel-toggle launcher ' /calc '", repeat = false }
 "Mod+C" = { action = "spawn speedcrunch", repeat = false }
-"Mod+E" = { action = "spawn rofimoji", repeat = false }
 "Mod+Shift+E" = { action = "spawn neovide", repeat = false }
 
 # Noctalia shell
@@ -224,31 +225,37 @@ curve = "spring:0.9,160"      # Hyprland spring_ws: stiffness 160, dampening 14
 "Mod+Shift+P" = "window-move-to-workspace-next"
 "Mod+Shift+O" = "window-move-to-workspace-previous"
 
-"Mod+1" = "workspace-switch 1"
-"Mod+2" = "workspace-switch 2"
-"Mod+3" = "workspace-switch 3"
-"Mod+4" = "workspace-switch 4"
-"Mod+5" = "workspace-switch 5"
-"Mod+6" = "workspace-switch 6"
-"Mod+7" = "workspace-switch 7"
-"Mod+8" = "workspace-switch 8"
-"Mod+9" = "workspace-switch 9"
-"Mod+0" = "workspace-switch 0"
+# Magnify the output under the pointer, following it.
+"Mod+Ctrl+WheelUp" = "zoom-in"
+"Mod+Ctrl+WheelDown" = "zoom-out"
+"Mod+0" = { action = "overview-toggle", repeat = false }
+# Optional live window overview, independent of the workspace overview.
+# "Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
 
-"Mod+Shift+1" = "window-move-to-workspace 1"
-"Mod+Shift+2" = "window-move-to-workspace 2"
-"Mod+Shift+3" = "window-move-to-workspace 3"
-"Mod+Shift+4" = "window-move-to-workspace 4"
-"Mod+Shift+5" = "window-move-to-workspace 5"
-"Mod+Shift+6" = "window-move-to-workspace 6"
-"Mod+Shift+7" = "window-move-to-workspace 7"
-"Mod+Shift+8" = "window-move-to-workspace 8"
-"Mod+Shift+9" = "window-move-to-workspace 9"
-"Mod+Shift+0" = "window-move-to-workspace 0"
+# Workspaces 1-9
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
 
 # Scratchpad: Hyprland's special workspace maps to the implicit `default` scratchpad
-"Mod+Shift+Minus" = { action = "window-move-to-scratchpad", repeat = false }
-"Mod+Minus" = "scratchpad-toggle"
+"Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
+"Mod+Space" = "scratchpad-toggle"
+"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
 
 # Resize: Hyprland used Mod+Ctrl+direction (+hjkl). Primary extent is the column
 # width, secondary the row height.
