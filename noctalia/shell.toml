@@ -26,3 +26,33 @@ pipe_command = 'magick png:- -quality 90 "${NOCTALIA_SCREENSHOT_PATH%.png}.jpg"'
 
 [location]
 address = "Heidelberg, Germany"
+
+# Idle, lock and monitor power. Noctalia's idle service (ext_idle_notifier_v1)
+# does this on every compositor, so Umbriel needs no hypridle. Timings are the
+# ones from hyprland/hypridle.conf; order = first thing that matches wins.
+[idle]
+behavior_order = ["kbd-backlight", "dim", "lock", "screen-off"]
+
+# 2.5 min: keyboard backlight off
+[idle.behavior.kbd-backlight]
+timeout = 150
+action = "command"
+command = "brightnessctl -sd rgb:kbd_backlight set 0"
+resume_command = "brightnessctl -rd rgb:kbd_backlight"
+
+# 3.5 min: dim the panel
+[idle.behavior.dim]
+timeout = 210
+action = "command"
+command = "brightnessctl -s set 10"
+resume_command = "brightnessctl -r"
+
+# ~8.3 min: lock
+[idle.behavior.lock]
+timeout = 500
+action = "lock"
+
+# 15 min: monitors off; powered back on automatically on activity
+[idle.behavior.screen-off]
+timeout = 900
+action = "screen_off"

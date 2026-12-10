@@ -368,11 +368,12 @@ case "$WM" in
     umbriel)
         link_config "Umbriel" "$DOTFILES_PATH/umbriel" "$CONFIG/umbriel"
 
-        # hypridle still does idle/lock; Umbriel has no daemon of its own and
-        # hypridle only reads ~/.config/hypr/hypridle.conf.
-        link "$DOTFILES_PATH/umbriel/hypridle.conf" "$CONFIG/hypr/hypridle.conf"
-        if ! command -v hypridle >/dev/null 2>&1; then
-            warn "hypridle not installed; idle timeouts and auto-lock will not run"
+        # No hypridle here: Umbriel has no idle daemon, and Noctalia's own idle
+        # service ([idle] in noctalia/shell.toml) handles lock, dim and dpms.
+        # Clean up a stale hypridle link left by an older umbriel deploy.
+        if [[ -L "$CONFIG/hypr/hypridle.conf" ]] &&
+           [[ "$(readlink -f "$CONFIG/hypr/hypridle.conf")" == "$DOTFILES_PATH/umbriel/"* ]]; then
+            rm -f "$CONFIG/hypr/hypridle.conf"
         fi
 
         # Machine-specific outputs/GPU/tablet, pulled in by the optional include.
