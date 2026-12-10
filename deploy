@@ -253,10 +253,10 @@ if (( YES )); then
     TERMINAL=both
 else
     WM=$(choose "Which window manager / compositor?" \
-        hyprland i3 sway none)
+        hyprland umbriel i3 sway none)
 
     case "$WM" in
-        hyprland|sway)
+        hyprland|umbriel|sway)
             BAR=$(choose "Which panel / bar?" \
                 waybar noctalia none)
             ;;
@@ -356,9 +356,6 @@ link "$DOTFILES_PATH/qutebrowser/data/greasemonkey" \
 link "$DOTFILES_PATH/fnott" "$CONFIG/fnott"
 link "$DOTFILES_PATH/xob" "$CONFIG/xob"
 
-# Mutt cache directories are runtime data, not configuration.
-mkdir -p "$HOME/.cache/mutt/ari.uni-heidelberg.de" \
-    "$HOME/.cache/mutt/tonisagrista.com"
 
 # ============================================================
 # Window manager / compositor
@@ -367,6 +364,39 @@ mkdir -p "$HOME/.cache/mutt/ari.uni-heidelberg.de" \
 case "$WM" in
     hyprland)
         link_config "Hyprland" "$DOTFILES_PATH/hyprland" "$CONFIG/hypr"
+        ;;
+    umbriel)
+        link_config "Umbriel" "$DOTFILES_PATH/umbriel" "$CONFIG/umbriel"
+
+        # hypridle still does idle/lock; Umbriel has no daemon of its own and
+        # hypridle only reads ~/.config/hypr/hypridle.conf.
+        link "$DOTFILES_PATH/umbriel/hypridle.conf" "$CONFIG/hypr/hypridle.conf"
+        if ! command -v hypridle >/dev/null 2>&1; then
+            warn "hypridle not installed; idle timeouts and auto-lock will not run"
+        fi
+
+        # Machine-specific outputs/GPU/tablet, pulled in by the optional include.
+        umbriel_host=$(cut -d. -f1 /etc/hostname 2>/dev/null || true)
+        umbriel_host=${umbriel_host:-$(hostname -s 2>/dev/null || echo unknown)}
+        if [[ -f "$DOTFILES_PATH/umbriel/hosts/$umbriel_host.toml" ]]; then
+            link "$DOTFILES_PATH/umbriel/hosts/$umbriel_host.toml" \
+                "$CONFIG/umbriel-host.toml"
+        else
+            warn "No Umbriel host config for '$umbriel_host' in umbriel/hosts"
+            SKIPPED+=("Umbriel host config")
+        fi
+
+        # Check the merged result (config.toml + host include) if available.
+        if command -v umbriel >/dev/null 2>&1; then
+            if umbriel config validate -c "$CONFIG/umbriel/config.toml"; then
+                ok "Umbriel configuration is valid"
+            else
+                fail "Umbriel configuration has errors"
+                FAILED+=("Umbriel configuration")
+            fi
+        else
+            warn "umbriel not installed; skipping configuration check"
+        fi
         ;;
     i3)
         link_config "i3" "$DOTFILES_PATH/i3" "$CONFIG/i3"
@@ -482,6 +512,9 @@ fi
 # ============================================================
 
 section "Deployment summary"
+
+printf "${DIM}Compositor:${RESET} %s  ${DIM}Bar:${RESET} %s  ${DIM}Terminal:${RESET} %s\n\n" \
+    "$WM" "$BAR" "$TERMINAL"
 
 printf "${GREEN}Installed / changed:${RESET} %d\n" "${#INSTALLED[@]}"
 printf "${DIM}Skipped:${RESET} %d\n" "${#SKIPPED[@]}"

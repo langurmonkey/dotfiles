@@ -1,7 +1,15 @@
 #!/usr/bin/env bash
+# Start the desktop portal for the running compositor.
 sleep 4
-killall -e xdg-desktop-portal-hyprland
+
+if [[ -n ${UMBRIEL_SOCKET:-} ]] || pgrep -x umbriel >/dev/null; then
+    portal=umbriel
+else
+    portal=hyprland
+fi
+
+killall -e "xdg-desktop-portal-$portal"
 killall xdg-desktop-portal
-/usr/lib/xdg-desktop-portal-hyprland &
+"/usr/lib/xdg-desktop-portal-$portal" &
 sleep 4
 /usr/lib/xdg-desktop-portal &

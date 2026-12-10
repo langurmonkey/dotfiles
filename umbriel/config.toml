@@ -1,0 +1,584 @@
+# Umbriel configuration
+# Ported from ~/.dotfiles/hyprland (Hyprland). Changes apply live; check with
+#   umbriel config validate
+# Reference: https://docs.noctalia.dev/umbriel/
+#
+# Machine-specific bits (monitors, cursor size, GPU env) live in hosts/<hostname>.toml
+# and are pulled in through the optional include below (deploy links
+# ~/.config/umbriel-host.toml at hosts/<hostname>.toml).
+
+[include.optional]
+files = ["~/.config/umbriel-host.toml"]
+
+# ==============================================================================
+# General
+# Ported from hyprland/common/main.lua, common/autostart.lua, common/monitors.lua
+#
+[general]
+autostart = [
+    "/home/tsagrista/.dotfiles/bin/run-portals",
+    "gnome-keyring-daemon --start --components=secrets",
+    "noctalia -d",
+]
+mod_key = "Super"
+# Hyprland: xwayland.force_zero_scaling = true
+xwayland_native_resolution = true
+# Hyprland shows no startup help; the cheatsheet panel is the Umbriel equivalent
+# of that splash clutter.
+show_cheatsheet = false
+
+# Ported from hyprland/common/environment.lua. XDG_SESSION_TYPE, WAYLAND_DISPLAY etc.
+# are owned by the compositor and cannot be set here.
+[environment]
+QT_QPA_PLATFORM = "wayland"
+GDK_BACKEND = "wayland"
+_JAVA_AWT_WM_NONREPARENTING = "1"
+
+# ==============================================================================
+# Input
+# Ported from hyprland/common/bindings.lua (input block) and environment.lua
+#
+[input.keyboard]
+layout = "us,es"
+# Hyprland applied kb_variant to the first layout only; same here.
+variant = "altgr-intl"
+options = "grp:alt_space_toggle,caps:swapescape,eurosign:5"
+model = "pc104"
+numlock_toggle = true
+repeat_rate = 45
+repeat_delay = 200
+track_layout = "global"
+
+[input.touchpad]
+natural_scroll = false
+
+[input.mouse]
+sensitivity = 0.0
+
+# Hyprland: follow_mouse = 1
+[input.focus]
+follows_mouse = "sloppy"
+
+# Hyprland: cursor.no_warps = true (do not jump to the window centre)
+# plus XCURSOR_THEME / XCURSOR_SIZE / HYPRCURSOR_* from environment.lua
+[input.cursor]
+theme = "McMojave"
+size = 24
+follows_focus = false
+warp_on_open = false
+
+# Hyprland's 3-finger Super+down (close) and Super+up (fullscreen) gestures have
+# no Umbriel equivalent: swipes only map to workspaces / overview / none.
+[input.touchpad.gestures.three_finger]
+up = "workspaces"
+down = "workspaces"
+left = "workspaces"
+right = "workspaces"
+
+# ==============================================================================
+# Appearance
+# Ported from hyprland/common/main.lua (decoration block)
+#
+[appearance]
+border_width = 2
+corner_radius = 12
+# Analogue of misc.disable_splash_rendering / disable_hyprland_logo, which have
+# no direct key: nothing is drawn behind the windows but the wallpaper.
+
+[colors.border]
+# Hyprland used a gradient (aa8811ff -> bb9922ff); single colour here.
+focused = "#AA8811FF"
+unfocused = "#444444FF"
+
+# Hyprland: blur size 3, passes 1
+[appearance.blur]
+enabled = true
+radius = 3
+passes = 1
+
+# Hyprland: range 4, render_power 3
+[appearance.shadow]
+enabled = true
+softness = 4
+offset_x = 2
+offset_y = 2
+
+# ==============================================================================
+# Layout
+# Ported from hyprland/common/main.lua. Hyprland's gaps_in 3 / gaps_out 6 collapse
+# into Umbriel's single gap; struts.top/bottom are the closest thing to gaps_out.
+#
+[layout]
+mode = "scrolling"
+gap = 6
+extent_presets = [0.333, 0.5, 0.667]
+
+[layout.struts]
+left = 0
+right = 0
+top = 0
+bottom = 0
+
+# Hyprland: scrolling.column_width = 0.5
+[layout.scrolling]
+default_extent_fraction = 0.5
+
+# Hyprland: dwindle.preserve_split = true (force_split has no equivalent)
+[layout.dwindle]
+preserve_split = true
+
+# Hyprland: master.new_status = "master"
+[layout.master]
+new_becomes_master = true
+
+# ==============================================================================
+# Animation
+# Ported from hyprland/common/animations.lua. Hyprland's per-leaf Bezier/spring
+# curves map to one default curve plus one spring per event.
+#
+[animation]
+enabled = true
+curve = "0.15,0,0.1,0.5"      # Hyprland "quick" bezier
+
+[animation.windows_in]
+style = "slide"
+curve = "spring:0.9,130"      # Hyprland spring_win: stiffness 130, dampening 12
+
+[animation.windows_out]
+style = "slide"
+curve = "spring:0.9,130"
+
+[animation.workspaces]
+style = "slide"
+curve = "spring:0.9,160"      # Hyprland spring_ws: stiffness 160, dampening 14
+
+# ==============================================================================
+# Workspaces
+# Ported from the noctalia workspace names in hyprland/common/windowrules.lua.
+# Same names, so the Noctalia bar (label_source = "name") keeps its icons.
+#
+[[workspace]]
+name = "1 \ue795"
+order = 1
+persistent = false
+
+[[workspace]]
+name = "2 \uf269"
+order = 2
+persistent = false
+
+[[workspace]]
+name = "3 \U000F01EE"
+order = 3
+persistent = false
+
+[[workspace]]
+name = "4 \U000F0168"
+order = 4
+persistent = false
+
+[[workspace]]
+name = "5 \U000F0EB5"
+order = 5
+persistent = false
+
+[[workspace]]
+name = "6 \uf144"
+order = 6
+persistent = false
+
+[[workspace]]
+name = "7 \U000F0384"
+order = 7
+persistent = false
+
+[[workspace]]
+name = "8 \U000F068C"
+order = 8
+persistent = false
+
+[[workspace]]
+name = "9 \uf030"
+order = 9
+persistent = false
+
+[[workspace]]
+name = "10 \uf21b"
+order = 10
+persistent = false
+
+# ==============================================================================
+# Keybinds
+# Ported from hyprland/common/bindings.lua
+#
+[keybinds]
+
+# Applications and session
+# hyprcwd still works: spawn runs the command through the shell.
+"Mod+Return" = { action = "spawn kitty --working-directory $(/home/tsagrista/.dotfiles/bin/hyprcwd || echo ~)", repeat = false }
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Escape" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+# uwsm wrapped the launchers under Hyprland; Umbriel's session manager replaces it.
+"Mod+Shift+W" = { action = "spawn firefox", repeat = false }
+"Mod+Ctrl+W" = { action = "spawn env QT_SCALE_FACTOR=1 qutebrowser --qt-flag enable-gpu-rasterization", repeat = false }
+"Mod+Shift+T" = { action = "spawn thunderbird", repeat = false }
+"Mod+Shift+Z" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+Space" = { action = "spawn rofi -show drun", repeat = false }
+"Mod+X" = { action = "spawn rofi -show window", repeat = false }
+"Mod+Equal" = { action = "spawn noctalia msg panel-toggle launcher ' /calc '", repeat = false }
+"Mod+C" = { action = "spawn speedcrunch", repeat = false }
+"Mod+E" = { action = "spawn rofimoji", repeat = false }
+"Mod+Shift+E" = { action = "spawn neovide", repeat = false }
+
+# Noctalia shell
+"Mod+Z" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+S" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
+"Mod+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Mod+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
+
+# Focus
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+
+# Move windows / columns
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Right" = "column-move-right"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Down" = "window-move-down"
+"Mod+Shift+H" = "column-move-left"
+"Mod+Shift+L" = "column-move-right"
+"Mod+Shift+K" = "window-move-up"
+"Mod+Shift+J" = "window-move-down"
+
+# Window state
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+
+# Workspaces: Hyprland's Mod+P/O moved the workspace between monitors and
+# Mod+Shift+P/O moved windows by one relative workspace. Kept over Umbriel's
+# defaults (Mod+P pin, Mod+O overview); the overview is on the hot corner.
+"Mod+P" = "workspace-move-to-output-right"
+"Mod+O" = "workspace-move-to-output-left"
+"Mod+Shift+P" = "window-move-to-workspace-next"
+"Mod+Shift+O" = "window-move-to-workspace-previous"
+
+"Mod+1" = "workspace-switch '1 \ue795'"
+"Mod+2" = "workspace-switch '2 \uf269'"
+"Mod+3" = "workspace-switch '3 \U000F01EE'"
+"Mod+4" = "workspace-switch '4 \U000F0168'"
+"Mod+5" = "workspace-switch '5 \U000F0EB5'"
+"Mod+6" = "workspace-switch '6 \uf144'"
+"Mod+7" = "workspace-switch '7 \U000F0384'"
+"Mod+8" = "workspace-switch '8 \U000F068C'"
+"Mod+9" = "workspace-switch '9 \uf030'"
+"Mod+0" = "workspace-switch '10 \uf21b'"
+
+"Mod+Shift+1" = "window-move-to-workspace '1 \ue795'"
+"Mod+Shift+2" = "window-move-to-workspace '2 \uf269'"
+"Mod+Shift+3" = "window-move-to-workspace '3 \U000F01EE'"
+"Mod+Shift+4" = "window-move-to-workspace '4 \U000F0168'"
+"Mod+Shift+5" = "window-move-to-workspace '5 \U000F0EB5'"
+"Mod+Shift+6" = "window-move-to-workspace '6 \uf144'"
+"Mod+Shift+7" = "window-move-to-workspace '7 \U000F0384'"
+"Mod+Shift+8" = "window-move-to-workspace '8 \U000F068C'"
+"Mod+Shift+9" = "window-move-to-workspace '9 \uf030'"
+"Mod+Shift+0" = "window-move-to-workspace '10 \uf21b'"
+
+# Scratchpad: Hyprland's special workspace maps to the implicit `default` scratchpad
+"Mod+Shift+Minus" = { action = "window-move-to-scratchpad", repeat = false }
+"Mod+Minus" = "scratchpad-toggle"
+
+# Resize: Hyprland used Mod+Ctrl+direction (+hjkl). Primary extent is the column
+# width, secondary the row height.
+"Mod+Ctrl+Right" = "window-modify-primary-extent +0.02"
+"Mod+Ctrl+L" = "window-modify-primary-extent +0.02"
+"Mod+Ctrl+Left" = "window-modify-primary-extent -0.02"
+"Mod+Ctrl+H" = "window-modify-primary-extent -0.02"
+"Mod+Ctrl+Up" = "window-modify-secondary-extent +0.02"
+"Mod+Ctrl+K" = "window-modify-secondary-extent +0.02"
+"Mod+Ctrl+Down" = "window-modify-secondary-extent -0.02"
+"Mod+Ctrl+J" = "window-modify-secondary-extent -0.02"
+
+# Mouse: Mod+drag moves and Mod+right-drag resizes are built in (input.*), so only
+# the scroll-drag bind is needed. Binding Mod+MouseRight would replace the resize.
+"Mod+MouseMiddle" = "layout-scroll-drag"
+
+# Screenshots
+"Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Mod+Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Mod+Ctrl+Print" = { action = "spawn noctalia msg screenshot-fullscreen pick", repeat = false }
+"Mod+Alt+Print" = { action = "spawn noctalia msg screenshot-annotate", repeat = false }
+
+# Media and audio
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"Mod+Ctrl+0" = "spawn noctalia msg volume-up"
+"Mod+Ctrl+9" = "spawn noctalia msg volume-down"
+"Mod+Ctrl+P" = { action = "spawn noctalia msg media toggle", repeat = false }
+"Mod+Ctrl+S" = { action = "spawn noctalia msg media stop", repeat = false }
+"Mod+Ctrl+Z" = { action = "spawn mpc random", repeat = false }
+"Mod+Ctrl+Period" = "spawn noctalia msg media next"
+"Mod+Ctrl+Comma" = "spawn noctalia msg media previous"
+"Mod+Ctrl+Shift+Period" = { action = "spawn noctalia msg media next-player", repeat = false }
+"Mod+Ctrl+Shift+Comma" = { action = "spawn noctalia msg media previous-player", repeat = false }
+"Mod+Ctrl+M" = { action = "spawn kitty --class=wm-floating-big rmpc", repeat = false }
+
+# Brightness
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+"Ctrl+XF86MonBrightnessUp" = { action = "spawn brightnessctl s 2%+", allow_when_locked = true }
+"Ctrl+XF86MonBrightnessDown" = { action = "spawn brightnessctl s 2%-", allow_when_locked = true }
+
+# Monitor off. Hyprland delayed the dpms call by 500 ms with a timer; Umbriel has
+# no timer in binds.
+"Mod+F8" = { action = "dpms-off", repeat = false }
+
+# ==============================================================================
+# Hot corners
+# No Hyprland equivalent; kept from the Umbriel starting configuration.
+[hot_corners.top_left]
+enabled = true
+delay_ms = 500
+action = "overview-open"
+
+# ==============================================================================
+# Window rules
+# Ported from hyprland/common/windowrules.lua. Hyprland `class` maps to app_id;
+# patterns match any part of the value, so ^...$ is used for exact matches.
+#
+# Global blur, as in Hyprland (decoration.blur.enabled = true).
+[[window_rule]]
+blur = true
+
+# --- floating helpers -------------------------------------------------------
+[[window_rule]]
+match.app_id = "^wm-floating$"
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.app_id = "^wm-floating-big$"
+default_floating = true
+default_floating_size_px = { width = 1680, height = 920 }
+default_position = { x = 0, y = 0, anchor = "center" }
+
+# --- Noctalia ---------------------------------------------------------------
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1080, height = 920 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielShortcuts$"
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+# --- applications to workspaces ---------------------------------------------
+# Positions match the ordered [[workspace]] list above.
+[[window_rule]]
+match.app_id = "qutebrowser"
+default_workspace = 2
+
+[[window_rule]]
+match.app_id = "^firefox$"
+default_workspace = 2
+
+[[window_rule]]
+match.app_id = "Mail"
+default_workspace = 3
+
+[[window_rule]]
+match.app_id = "org.mozilla.Thunderbird"
+default_workspace = 3
+
+[[window_rule]]
+match.app_id = "jetbrains-idea"
+default_workspace = 4
+
+[[window_rule]]
+match.app_id = "steam"
+default_workspace = 5
+
+[[window_rule]]
+match.app_id = "steamwebhelper"
+default_workspace = 5
+
+[[window_rule]]
+match.app_id = "Terraria"
+default_workspace = 5
+default_floating = true
+
+[[window_rule]]
+match.app_id = "freetube"
+default_workspace = 6
+
+[[window_rule]]
+match.app_id = "resolve"
+default_workspace = 7
+
+[[window_rule]]
+match.app_id = "anythingllm-desktop"
+default_workspace = 7
+
+[[window_rule]]
+match.app_id = "^LM-Studio$"
+default_workspace = 7
+
+[[window_rule]]
+match.app_id = "Godot"
+default_workspace = 8
+
+[[window_rule]]
+match.app_id = "zoom"
+default_workspace = 9
+
+[[window_rule]]
+match.app_id = "telegram-desktop"
+default_workspace = 9
+
+[[window_rule]]
+match.app_id = "discord"
+default_workspace = 9
+
+[[window_rule]]
+match.app_id = "Signal"
+default_workspace = 9
+
+# --- floats -----------------------------------------------------------------
+[[window_rule]]
+match.app_id = "uk-ac-starlink-topcat-Driver"
+default_floating = true
+
+[[window_rule]]
+match.title = "^About "
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^xdg-desktop-portal-gtk$"
+default_floating = true
+
+[[window_rule]]
+match.app_id = ["hyprland-share-picker", "^com\\.obsproject\\.Studio$"]
+default_floating = true
+
+[[window_rule]]
+match.title = "^SimCity 2000"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^nemo$"
+default_floating = true
+
+[[window_rule]]
+match.title = "^Play Kid$"
+default_floating = true
+
+[[window_rule]]
+match.title = "^Gaia Sky"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^blueman-manager$"
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.app_id = "^nm-connection-editor$"
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.app_id = "^mpv$"
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.app_id = "^org\\.speedcrunch\\.speedcrunch$"
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.app_id = "zenity"
+default_floating = true
+
+[[window_rule]]
+match.title = "^Export Image as"
+default_floating = true
+
+# Thunderbird sub-windows (Hyprland matched on class + title)
+[[window_rule]]
+match.app_id = "org.mozilla.Thunderbird"
+match.title = "Reminders?"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "org.mozilla.Thunderbird"
+match.title = "^Feed Subscriptions$"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "org.mozilla.Thunderbird"
+match.title = "^Write: "
+default_floating = true
+
+# --- picture in picture -----------------------------------------------------
+# Hyprland: pin, at 67%/72% of the monitor, 33% x 28%.
+[[window_rule]]
+match.title = "^(Picture in picture|Picture-in-picture|Picture-in-Picture)$"
+default_floating = true
+default_pinned = true
+default_floating_size = { width = 0.33, height = 0.28 }
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+# --- IntelliJ ---------------------------------------------------------------
+# Hyprland: maximize when the initial title is blank (splash window).
+[[window_rule]]
+match.app_id = "^jetbrains-"
+match.title = "^\\s*$"
+default_maximize = true
+
+# Hyprland: no border, no focus for "win*" popups
+[[window_rule]]
+match.app_id = "^jetbrains-"
+match.title = "^win"
+match.is_dialog = true
+border_width = 0
+default_focused = false
+
+# --- notification toasts ----------------------------------------------------
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+# ==============================================================================
+# Layer rules
+# https://docs.noctalia.dev/umbriel/layer-rules/
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+# Panels, the dock, notifications and OSDs open over windows, so they blur the
+# live content behind them.
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
