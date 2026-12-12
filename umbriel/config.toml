@@ -155,59 +155,62 @@ curve = "spring:0.9,130"
 style = "slide"
 curve = "spring:0.9,160"      # Hyprland spring_ws: stiffness 160, dampening 14
 
-# Workspace 一, 七 and 八: scrolling with 0.5
+# Named workspaces "1".."9": plain decimal names, declared here so each one can
+# carry a layout. A monitor's ordered list in hosts/*.toml homes and orders them.
+# Workspace 1, 7 and 8: scrolling with 0.5
 [[workspace]]
-name = "一"
+name = "1"
 order = 1
 layout.scrolling.default_extent_fraction = 0.5
 
 [[workspace]]
-name = "二"
+name = "2"
 order = 2
 
 [[workspace]]
-name = "三"
+name = "3"
 order = 3
 
 [[workspace]]
-name = "四"
+name = "4"
 order = 4
 
 [[workspace]]
-name = "五"
+name = "5"
 order = 5
 
-# Workspace 六: master layout
+# Workspace 6: master layout
 [[workspace]]
-name = "六"
+name = "6"
 order = 6
 layout.mode = "master"
 
 [[workspace]]
-name = "七"
+name = "7"
 order = 7
 layout.scrolling.default_extent_fraction = 0.5
 
 [[workspace]]
-name = "八"
+name = "8"
 order = 8
 layout.scrolling.default_extent_fraction = 0.5
 
-# Workspace 九: stacking layout
+# Workspace 9: stacking layout
 [[workspace]]
-name = "九"
+name = "9"
 order = 9
 layout.mode = "stacking"
 
 # ==============================================================================
 # Workspaces
 # Hyprland used IDs 1-10 and renamed them (hyprland/common/windowrules.lua).
-# Umbriel cannot rename: a workspace's name is its identity, and a monitor left
-# at the default `workspaces = "dynamic"` always keeps an unnamed numbered
-# workspace, so a workspace named "1" would sit next to an unnamed "1".
-# The ten names are therefore listed on the primary output in each hosts/*.toml:
-# that monitor holds exactly those workspaces, in order, and starts on the first.
-# The tenth is named "0" so Mod+0 reaches it.
+# Umbriel cannot rename: a workspace's name is its identity. The names are plain
+# decimal numbers, "1".."9" declared above and "0" from the output list. A monitor
+# left at the default `workspaces = "dynamic"` would keep an unnamed numbered
+# workspace next to the named "1", so every monitor that holds these lists them
+# explicitly in hosts/*.toml: it holds exactly those workspaces, in order, and
+# starts on the first. The tenth is named "0" so it stays out of the Mod+1..9
+# row; Mod+0 opens the overview instead.
 
 # ==============================================================================
 # Keybinds
@@ -276,26 +279,26 @@ layout.mode = "stacking"
 # "Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
 
 # Switch workspace
-"Mod+1" = "workspace-switch 一"
-"Mod+2" = "workspace-switch 二"
-"Mod+3" = "workspace-switch 三"
-"Mod+4" = "workspace-switch 四"
-"Mod+5" = "workspace-switch 五"
-"Mod+6" = "workspace-switch 六"
-"Mod+7" = "workspace-switch 七"
-"Mod+8" = "workspace-switch 八"
-"Mod+9" = "workspace-switch 九"
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+9" = "workspace-switch 9"
 
 # Move window to workspace
-"Mod+Shift+1" = "window-move-to-workspace 一"
-"Mod+Shift+2" = "window-move-to-workspace 二"
-"Mod+Shift+3" = "window-move-to-workspace 三"
-"Mod+Shift+4" = "window-move-to-workspace 四"
-"Mod+Shift+5" = "window-move-to-workspace 五"
-"Mod+Shift+6" = "window-move-to-workspace 六"
-"Mod+Shift+7" = "window-move-to-workspace 七"
-"Mod+Shift+8" = "window-move-to-workspace 八"
-"Mod+Shift+9" = "window-move-to-workspace 九"
+"Mod+Shift+1" = "window-move-to-workspace 1"
+"Mod+Shift+2" = "window-move-to-workspace 2"
+"Mod+Shift+3" = "window-move-to-workspace 3"
+"Mod+Shift+4" = "window-move-to-workspace 4"
+"Mod+Shift+5" = "window-move-to-workspace 5"
+"Mod+Shift+6" = "window-move-to-workspace 6"
+"Mod+Shift+7" = "window-move-to-workspace 7"
+"Mod+Shift+8" = "window-move-to-workspace 8"
+"Mod+Shift+9" = "window-move-to-workspace 9"
 
 # Scratchpad: Hyprland's special workspace maps to the implicit `default` scratchpad
 "Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
@@ -398,82 +401,82 @@ default_floating_size_px = { width = 940, height = 640 }
 
 # --- applications to workspaces ---------------------------------------------
 # Positions match the ordered [[workspace]] list above.
-# Workspace 二: browsers
+# Workspace 2: browsers
 [[window_rule]]
 match.app_id = "qutebrowser"
-default_workspace = "二"
+default_workspace = "2"
 
 [[window_rule]]
 match.app_id = "^firefox$"
-default_workspace = "二"
+default_workspace = "2"
 
-# Workspace 三: mail
+# Workspace 3: mail
 [[window_rule]]
 match.app_id = "Mail"
-default_workspace = "三"
+default_workspace = "3"
 
 [[window_rule]]
 match.app_id = "org.mozilla.Thunderbird"
-default_workspace = "三"
+default_workspace = "3"
 
-# Workspace 四: development
+# Workspace 4: development
 [[window_rule]]
 match.app_id = "jetbrains-idea"
-default_workspace = "四"
+default_workspace = "4"
 
-# Workspace 五: gaming
+# Workspace 5: gaming
 [[window_rule]]
 match.app_id = "steam"
-default_workspace = "五"
+default_workspace = "5"
 
 [[window_rule]]
 match.app_id = "steamwebhelper"
-default_workspace = "五"
+default_workspace = "5"
 
 [[window_rule]]
 match.app_id = "Terraria"
-default_workspace = "五"
+default_workspace = "5"
 default_floating = true
 
-# Workspace 六: media
+# Workspace 6: media
 [[window_rule]]
 match.app_id = "freetube"
-default_workspace = "六"
+default_workspace = "6"
 
-# Workspace 七: creative / AI
+# Workspace 7: creative / AI
 [[window_rule]]
 match.app_id = "resolve"
-default_workspace = "七"
+default_workspace = "7"
 
 [[window_rule]]
 match.app_id = "anythingllm-desktop"
-default_workspace = "七"
+default_workspace = "7"
 
 [[window_rule]]
 match.app_id = "^LM-Studio$"
-default_workspace = "七"
+default_workspace = "7"
 
-# Workspace 八: development / graphics
+# Workspace 8: development / graphics
 [[window_rule]]
 match.app_id = "Godot"
-default_workspace = "八"
+default_workspace = "8"
 
-# Workspace 九: communication
+# Workspace 9: communication
 [[window_rule]]
 match.app_id = "zoom"
-default_workspace = "九"
+default_workspace = "9"
 
 [[window_rule]]
 match.app_id = "telegram-desktop"
-default_workspace = "九"
+default_workspace = "9"
 
 [[window_rule]]
 match.app_id = "discord"
-default_workspace = "九"
+default_workspace = "9"
 
 [[window_rule]]
 match.app_id = "Signal"
-default_workspace = "九"
+default_workspace = "9"
 
 # --- floats -----------------------------------------------------------------
 [[window_rule]]
