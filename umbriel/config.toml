@@ -119,10 +119,9 @@ right = 0
 top = 0
 bottom = 0
 
-# Hyprland: scrolling.column_width = 0.5
 [layout.scrolling]
-default_extent_fraction = 0.5
-center_underfull_strip = true
+default_extent_fraction = 1.0
+center_underfull_strip = false
 center_focused = "never"
 center_on_overview_select = false
 scroll_step = 60
@@ -155,6 +154,50 @@ curve = "spring:0.9,130"
 [animation.workspaces]
 style = "slide"
 curve = "spring:0.9,160"      # Hyprland spring_ws: stiffness 160, dampening 14
+
+# Workspace 一, 七 and 八: scrolling with 0.5
+[[workspace]]
+name = "一"
+order = 1
+layout.scrolling.default_extent_fraction = 0.5
+
+[[workspace]]
+name = "二"
+order = 2
+
+[[workspace]]
+name = "三"
+order = 3
+
+[[workspace]]
+name = "四"
+order = 4
+
+[[workspace]]
+name = "五"
+order = 5
+
+# Workspace 六: master layout
+[[workspace]]
+name = "六"
+order = 6
+layout.mode = "master"
+
+[[workspace]]
+name = "七"
+order = 7
+layout.scrolling.default_extent_fraction = 0.5
+
+[[workspace]]
+name = "八"
+order = 8
+layout.scrolling.default_extent_fraction = 0.5
+
+# Workspace 九: stacking layout
+[[workspace]]
+name = "九"
+order = 9
+layout.mode = "stacking"
 
 # ==============================================================================
 # Workspaces
@@ -232,25 +275,27 @@ curve = "spring:0.9,160"      # Hyprland spring_ws: stiffness 160, dampening 14
 # Optional live window overview, independent of the workspace overview.
 # "Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
 
-# Workspaces 1-9
-"Mod+1" = "workspace-switch --index 1"
-"Mod+2" = "workspace-switch --index 2"
-"Mod+3" = "workspace-switch --index 3"
-"Mod+4" = "workspace-switch --index 4"
-"Mod+5" = "workspace-switch --index 5"
-"Mod+6" = "workspace-switch --index 6"
-"Mod+7" = "workspace-switch --index 7"
-"Mod+8" = "workspace-switch --index 8"
-"Mod+9" = "workspace-switch --index 9"
-"Mod+Shift+1" = "window-move-to-workspace --index 1"
-"Mod+Shift+2" = "window-move-to-workspace --index 2"
-"Mod+Shift+3" = "window-move-to-workspace --index 3"
-"Mod+Shift+4" = "window-move-to-workspace --index 4"
-"Mod+Shift+5" = "window-move-to-workspace --index 5"
-"Mod+Shift+6" = "window-move-to-workspace --index 6"
-"Mod+Shift+7" = "window-move-to-workspace --index 7"
-"Mod+Shift+8" = "window-move-to-workspace --index 8"
-"Mod+Shift+9" = "window-move-to-workspace --index 9"
+# Switch workspace
+"Mod+1" = "workspace-switch 一"
+"Mod+2" = "workspace-switch 二"
+"Mod+3" = "workspace-switch 三"
+"Mod+4" = "workspace-switch 四"
+"Mod+5" = "workspace-switch 五"
+"Mod+6" = "workspace-switch 六"
+"Mod+7" = "workspace-switch 七"
+"Mod+8" = "workspace-switch 八"
+"Mod+9" = "workspace-switch 九"
+
+# Move window to workspace
+"Mod+Shift+1" = "window-move-to-workspace 一"
+"Mod+Shift+2" = "window-move-to-workspace 二"
+"Mod+Shift+3" = "window-move-to-workspace 三"
+"Mod+Shift+4" = "window-move-to-workspace 四"
+"Mod+Shift+5" = "window-move-to-workspace 五"
+"Mod+Shift+6" = "window-move-to-workspace 六"
+"Mod+Shift+7" = "window-move-to-workspace 七"
+"Mod+Shift+8" = "window-move-to-workspace 八"
+"Mod+Shift+9" = "window-move-to-workspace 九"
 
 # Scratchpad: Hyprland's special workspace maps to the implicit `default` scratchpad
 "Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
@@ -353,74 +398,82 @@ default_floating_size_px = { width = 940, height = 640 }
 
 # --- applications to workspaces ---------------------------------------------
 # Positions match the ordered [[workspace]] list above.
+# Workspace 二: browsers
 [[window_rule]]
 match.app_id = "qutebrowser"
-default_workspace = 2
+default_workspace = "二"
 
 [[window_rule]]
 match.app_id = "^firefox$"
-default_workspace = 2
+default_workspace = "二"
 
+# Workspace 三: mail
 [[window_rule]]
 match.app_id = "Mail"
-default_workspace = 3
+default_workspace = "三"
 
 [[window_rule]]
 match.app_id = "org.mozilla.Thunderbird"
-default_workspace = 3
+default_workspace = "三"
 
+# Workspace 四: development
 [[window_rule]]
 match.app_id = "jetbrains-idea"
-default_workspace = 4
+default_workspace = "四"
 
+# Workspace 五: gaming
 [[window_rule]]
 match.app_id = "steam"
-default_workspace = 5
+default_workspace = "五"
 
 [[window_rule]]
 match.app_id = "steamwebhelper"
-default_workspace = 5
+default_workspace = "五"
 
 [[window_rule]]
 match.app_id = "Terraria"
-default_workspace = 5
+default_workspace = "五"
 default_floating = true
 
+# Workspace 六: media
 [[window_rule]]
 match.app_id = "freetube"
-default_workspace = 6
+default_workspace = "六"
 
+# Workspace 七: creative / AI
 [[window_rule]]
 match.app_id = "resolve"
-default_workspace = 7
+default_workspace = "七"
 
 [[window_rule]]
 match.app_id = "anythingllm-desktop"
-default_workspace = 7
+default_workspace = "七"
 
 [[window_rule]]
 match.app_id = "^LM-Studio$"
-default_workspace = 7
+default_workspace = "七"
 
+# Workspace 八: development / graphics
 [[window_rule]]
 match.app_id = "Godot"
-default_workspace = 8
+default_workspace = "八"
 
+# Workspace 九: communication
 [[window_rule]]
 match.app_id = "zoom"
-default_workspace = 9
+default_workspace = "九"
 
 [[window_rule]]
 match.app_id = "telegram-desktop"
-default_workspace = 9
+default_workspace = "九"
 
 [[window_rule]]
 match.app_id = "discord"
-default_workspace = 9
+default_workspace = "九"
 
 [[window_rule]]
 match.app_id = "Signal"
-default_workspace = 9
+default_workspace = "九"
 
 # --- floats -----------------------------------------------------------------
 [[window_rule]]
