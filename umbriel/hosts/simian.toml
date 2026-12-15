@@ -4,8 +4,18 @@
 mode = "1920x1080@60"
 position = [0, 0]
 scale = 1.0
-# The ten workspaces this monitor holds, in order; the session starts on the first.
-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"]
+workspaces = "global"
+
+# Workspaces 1 and 2 exist from the start and stay: 1 on the left monitor,
+# 2 on the right one. The rest are created on demand (umbriel/config.toml).
+[[workspace]]
+name = "1"
+home_output = "eDP-1"
+layout.scrolling.default_extent_fraction = 0.5
+
+[[workspace]]
+name = "2"
+home_output = "eDP-1"
 
 [input.cursor]
 size = 24

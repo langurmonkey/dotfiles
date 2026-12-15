@@ -156,62 +156,63 @@ curve = "spring:0.9,130"
 style = "slide"
 curve = "spring:0.9,160" # Hyprland spring_ws: stiffness 160, dampening 14
 
-# Named workspaces "1".."9": plain decimal names, declared here so each one can
-# carry a layout. A monitor's ordered list in hosts/*.toml homes and orders them.
-# Workspace 1, 7 and 8: scrolling with 0.5
-[[workspace]]
-name = "1"
-order = 1
-layout.scrolling.default_extent_fraction = 0.5
+# One set of named workspaces for the whole desk. Switching to one that lives on
+# another monitor focuses that monitor ("focus", the default) instead of pulling it.
+[workspaces]
+cross_output_switch = "focus"
 
-[[workspace]]
-name = "2"
-order = 2
-
+# Workspaces
+# Hyprland used IDs 1-10 and renamed them (hyprland/common/windowrules.lua). Umbriel
+# has no rename: a workspace's name is its identity, so the ten names are "1".."9"
+# and "0".
+#
+# Every output runs `workspaces = "global"` (hosts/*.toml): one set of numbered
+# workspaces for the whole desk, each on exactly one monitor. `workspace-switch N
+# --create` opens a workspace that does not exist yet on the monitor under the
+# pointer; if it exists, focus moves to the monitor that holds it.
+#
+# "1" and "2" are declared in each hosts/*.toml with a `home_output`, so the session
+# starts with 1 on the left monitor and 2 on the right one; they stay alive
+# (persistent) like Hyprland's named workspaces. "3".."9" and "0" are created on
+# first use and removed again once empty and left. Layouts are per name, so they
+# follow the workspace between monitors.
 [[workspace]]
 name = "3"
-order = 3
+persistent = false
 
 [[workspace]]
 name = "4"
-order = 4
+persistent = false
 
 [[workspace]]
 name = "5"
-order = 5
+persistent = false
 
 # Workspace 6: master layout
 [[workspace]]
 name = "6"
-order = 6
+persistent = false
 layout.mode = "master"
 
 [[workspace]]
 name = "7"
-order = 7
+persistent = false
 layout.scrolling.default_extent_fraction = 0.5
 
 [[workspace]]
 name = "8"
-order = 8
+persistent = false
 layout.scrolling.default_extent_fraction = 0.5
 
 # Workspace 9: stacking layout
 [[workspace]]
 name = "9"
-order = 9
+persistent = false
 layout.mode = "stacking"
 
-# ==============================================================================
-# Workspaces
-# Hyprland used IDs 1-10 and renamed them (hyprland/common/windowrules.lua).
-# Umbriel cannot rename: a workspace's name is its identity. The names are plain
-# decimal numbers, "1".."9" declared above and "0" from the output list. A monitor
-# left at the default `workspaces = "dynamic"` would keep an unnamed numbered
-# workspace next to the named "1", so every monitor that holds these lists them
-# explicitly in hosts/*.toml: it holds exactly those workspaces, in order, and
-# starts on the first. The tenth is named "0" so it stays out of the Mod+1..9
-# row; Mod+0 opens the overview instead.
+[[workspace]]
+name = "0"
+persistent = false
 
 # ==============================================================================
 # Keybinds
@@ -280,26 +281,26 @@ layout.mode = "stacking"
 # "Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
 
 # Switch workspace
-"Mod+1" = "workspace-switch 1"
-"Mod+2" = "workspace-switch 2"
-"Mod+3" = "workspace-switch 3"
-"Mod+4" = "workspace-switch 4"
-"Mod+5" = "workspace-switch 5"
-"Mod+6" = "workspace-switch 6"
-"Mod+7" = "workspace-switch 7"
-"Mod+8" = "workspace-switch 8"
-"Mod+9" = "workspace-switch 9"
+"Mod+1" = "workspace-switch 1 --create"
+"Mod+2" = "workspace-switch 2 --create"
+"Mod+3" = "workspace-switch 3 --create"
+"Mod+4" = "workspace-switch 4 --create"
+"Mod+5" = "workspace-switch 5 --create"
+"Mod+6" = "workspace-switch 6 --create"
+"Mod+7" = "workspace-switch 7 --create"
+"Mod+8" = "workspace-switch 8 --create"
+"Mod+9" = "workspace-switch 9 --create"
 
 # Move window to workspace
-"Mod+Shift+1" = "window-move-to-workspace 1"
-"Mod+Shift+2" = "window-move-to-workspace 2"
-"Mod+Shift+3" = "window-move-to-workspace 3"
-"Mod+Shift+4" = "window-move-to-workspace 4"
-"Mod+Shift+5" = "window-move-to-workspace 5"
-"Mod+Shift+6" = "window-move-to-workspace 6"
-"Mod+Shift+7" = "window-move-to-workspace 7"
-"Mod+Shift+8" = "window-move-to-workspace 8"
-"Mod+Shift+9" = "window-move-to-workspace 9"
+"Mod+Shift+1" = "window-move-to-workspace 1 --create"
+"Mod+Shift+2" = "window-move-to-workspace 2 --create"
+"Mod+Shift+3" = "window-move-to-workspace 3 --create"
+"Mod+Shift+4" = "window-move-to-workspace 4 --create"
+"Mod+Shift+5" = "window-move-to-workspace 5 --create"
+"Mod+Shift+6" = "window-move-to-workspace 6 --create"
+"Mod+Shift+7" = "window-move-to-workspace 7 --create"
+"Mod+Shift+8" = "window-move-to-workspace 8 --create"
+"Mod+Shift+9" = "window-move-to-workspace 9 --create"
 
 # Scratchpad: Hyprland's special workspace maps to the implicit `default` scratchpad
 "Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
@@ -401,7 +402,7 @@ default_floating = true
 default_floating_size_px = { width = 940, height = 640 }
 
 # --- applications to workspaces ---------------------------------------------
-# Positions match the ordered [[workspace]] list above.
+# These name workspaces: a rule creates a non-persistent workspace on demand.
 # Workspace 2: browsers
 [[window_rule]]
 match.app_id = "qutebrowser"
