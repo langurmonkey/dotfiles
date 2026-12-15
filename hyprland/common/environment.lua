@@ -1,5 +1,6 @@
 -- Environment Variables
 local envs = {
+    GTK_THEME = "Material-dark-compact",
     HYPRCURSOR_THEME = "McMojave",
     XCURSOR_THEME = "McMojave",
     HYPRCURSOR_SIZE = "24",

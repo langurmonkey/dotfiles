@@ -30,6 +30,7 @@ show_cheatsheet = false
 # Ported from hyprland/common/environment.lua. XDG_SESSION_TYPE, WAYLAND_DISPLAY etc.
 # are owned by the compositor and cannot be set here.
 [environment]
+GTK_THEME = "Material-dark-compact"
 QT_QPA_PLATFORM = "wayland"
 GDK_BACKEND = "wayland"
 _JAVA_AWT_WM_NONREPARENTING = "1"
@@ -141,11 +142,11 @@ new_becomes_master = true
 #
 [animation]
 enabled = true
-curve = "0.15,0,0.1,0.5"      # Hyprland "quick" bezier
+curve = "0.15,0,0.1,0.5" # Hyprland "quick" bezier
 
 [animation.windows_in]
 style = "slide"
-curve = "spring:0.9,130"      # Hyprland spring_win: stiffness 130, dampening 12
+curve = "spring:0.9,130" # Hyprland spring_win: stiffness 130, dampening 12
 
 [animation.windows_out]
 style = "slide"
@@ -153,7 +154,7 @@ curve = "spring:0.9,130"
 
 [animation.workspaces]
 style = "slide"
-curve = "spring:0.9,160"      # Hyprland spring_ws: stiffness 160, dampening 14
+curve = "spring:0.9,160" # Hyprland spring_ws: stiffness 160, dampening 14
 
 # Named workspaces "1".."9": plain decimal names, declared here so each one can
 # carry a layout. A monitor's ordered list in hosts/*.toml homes and orders them.
