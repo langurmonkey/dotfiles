@@ -21,11 +21,12 @@ autostart = [
     "noctalia -d",
 ]
 mod_key = "Super"
-# Hyprland: xwayland.force_zero_scaling = true
+# Use native resolution for xwayland.
 xwayland_native_resolution = true
-# Hyprland shows no startup help; the cheatsheet panel is the Umbriel equivalent
-# of that splash clutter.
+# Startup cheatsheet.
 show_cheatsheet = false
+# Do not focus on new windows.
+focus_on_activate = false
 
 # Ported from hyprland/common/environment.lua. XDG_SESSION_TYPE, WAYLAND_DISPLAY etc.
 # are owned by the compositor and cannot be set here.
@@ -161,21 +162,6 @@ curve = "spring:0.9,160" # Hyprland spring_ws: stiffness 160, dampening 14
 [workspaces]
 cross_output_switch = "focus"
 
-# Workspaces
-# Hyprland used IDs 1-10 and renamed them (hyprland/common/windowrules.lua). Umbriel
-# has no rename: a workspace's name is its identity, so the ten names are "1".."9"
-# and "0".
-#
-# Every output runs `workspaces = "global"` (hosts/*.toml): one set of numbered
-# workspaces for the whole desk, each on exactly one monitor. `workspace-switch N
-# --create` opens a workspace that does not exist yet on the monitor under the
-# pointer; if it exists, focus moves to the monitor that holds it.
-#
-# "1" and "2" are declared in each hosts/*.toml with a `home_output`, so the session
-# starts with 1 on the left monitor and 2 on the right one; they stay alive
-# (persistent) like Hyprland's named workspaces. "3".."9" and "0" are created on
-# first use and removed again once empty and left. Layouts are per name, so they
-# follow the workspace between monitors.
 [[workspace]]
 name = "3"
 persistent = false
