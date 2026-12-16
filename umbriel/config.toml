@@ -222,7 +222,7 @@ persistent = false
 
 # Applications and session
 # hyprcwd still works: spawn runs the command through the shell.
-"Mod+Return" = { action = "spawn kitty --working-directory $(/home/tsagrista/.dotfiles/bin/hyprcwd || echo ~)", repeat = false }
+"Mod+Return" = { action = "spawn kitty --working-directory $(/home/tsagrista/.local/bin/umbrielcwd || echo ~)", repeat = false }
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
 # uwsm wrapped the launchers under Hyprland; Umbriel's session manager replaces it.
@@ -241,14 +241,14 @@ persistent = false
 "Mod+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
 
 # Focus
-"Mod+Left" = "window-focus-left"
-"Mod+Down" = "window-focus-down"
-"Mod+Up" = "window-focus-up"
-"Mod+Right" = "window-focus-right"
-"Mod+H" = "window-focus-left"
-"Mod+J" = "window-focus-down"
-"Mod+K" = "window-focus-up"
-"Mod+L" = "window-focus-right"
+"Mod+Left" = "window-focus-or-output-left"
+"Mod+Down" = "window-focus-or-output-down"
+"Mod+Up" = "window-focus-or-output-up"
+"Mod+Right" = "window-focus-or-output-right"
+"Mod+H" = "window-focus-or-output-left"
+"Mod+J" = "window-focus-or-output-down"
+"Mod+K" = "window-focus-or-output-up"
+"Mod+L" = "window-focus-or-output-right"
 
 # Move windows / columns
 "Mod+Shift+Left" = "column-move-left"
