@@ -33,12 +33,8 @@ export XDG_CACHE_HOME=$HOME/.cache
 export GPGKEY=448C2B189756743013D5F7C22FD2A59C1D734C1F
 
 # System utils
-if [[ -n $SSH_CONNECTION ]]; then
-  export EDITOR='vim'
-else
-  export EDITOR='helix'
-fi
-export VISUAL='helix'
+export EDITOR='ms'
+export VISUAL='ms'
 export PAGER='less'
 export BROWSER='firefox'
 export MANPAGER=$PAGER
