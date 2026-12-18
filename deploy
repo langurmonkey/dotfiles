@@ -398,6 +398,33 @@ case "$WM" in
         else
             warn "umbriel not installed; skipping configuration check"
         fi
+
+        # Install umbrielcwd.
+        section "umbrielcwd"
+
+        UMBRIELCWD_URL="https://raw.githubusercontent.com/langurmonkey/umbrielcwd/refs/heads/master/umbrielcwd"
+        UMBRIELCWD_TMP=$(mktemp)
+
+        if curl -fsSL "$UMBRIELCWD_URL" -o "$UMBRIELCWD_TMP" &&
+           [[ -s $UMBRIELCWD_TMP ]] &&
+           head -n 1 "$UMBRIELCWD_TMP" | grep -q '^#!/usr/bin/env bash$'; then
+            mkdir -p "$LOCAL_BIN"
+            install -m 755 "$UMBRIELCWD_TMP" "$LOCAL_BIN/umbrielcwd"
+            ok "Installed umbrielcwd"
+            INSTALLED+=("umbrielcwd")
+        else
+            fail "Could not download or validate umbrielcwd"
+            FAILED+=("umbrielcwd")
+        fi
+
+        rm -f "$UMBRIELCWD_TMP"
+
+        case ":$PATH:" in
+            *":$LOCAL_BIN:"*) ;;
+            *)
+                warn "$LOCAL_BIN is not in PATH"
+                ;;
+        esac
         ;;
     i3)
         link_config "i3" "$DOTFILES_PATH/i3" "$CONFIG/i3"
