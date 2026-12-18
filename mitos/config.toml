@@ -27,8 +27,23 @@ select = "underline"
 
 # Helix's statusline
 [editor.statusline]
-left = ["mode", "spinner", "spacer", "branch", "file-name", "file-modification-indicator"]
-right = ["diagnostics", "workspace-diagnostics", "selections", "register", "position", "file-encoding", "file-type"]
+left = [
+  "mode",
+  "spinner",
+  "spacer",
+  "branch",
+  "file-name",
+  "file-modification-indicator",
+]
+right = [
+  "diagnostics",
+  "workspace-diagnostics",
+  "selections",
+  "register",
+  "position",
+  "file-encoding",
+  "file-type",
+]
 separator = "│"
 mode.normal = "NORMAL"
 mode.insert = "INSERT"
@@ -55,11 +70,12 @@ skip-levels = 1
 # LSP Server configuration
 [editor.lsp]
 display-messages = true
-auto-signature-help	= true
-display-signature-help-docs	= true
+auto-signature-help = true
+display-signature-help-docs = true
 
 # Key mappings in normal mode
 [keys.normal]
+C-a = "save_selection"
 C-s = ":w"
 C-r = ":reload-all"
 D = "kill_to_line_end"
